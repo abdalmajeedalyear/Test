@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="8dp"
+    android:clipToPadding="false"
+    android:padding="2dp">
+
+    <!-- الأزرار المخفية (على اليمين) -->
+    <LinearLayout
+        android:id="@+id/layout_hidden_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:visibility="gone"
+        android:padding="8dp">
+
+        <!-- زر التعديل -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/edit_card"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            app:cardBackgroundColor="@color/edit_button_color"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:padding="12dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_edit_white"
+                    android:tint="@android:color/white"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="تعديل"
+                    android:textColor="@android:color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/noto_sans_arabic"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- زر الحذف -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/delete_card"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            app:cardBackgroundColor="@color/delete_color"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:padding="12dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_delete_white"
+                    android:tint="@android:color/white"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="حذف"
+                    android:textColor="@android:color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/noto_sans_arabic"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+
+    <!-- البطاقة الرئيسية (القابلة للسحب) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_task"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="@color/card_background"
+        app:cardUseCompatPadding="true"
+        android:elevation="8dp">
+
+        <!-- مؤشر السحب (يظهر عند لمس البطاقة) -->
+        <ImageView
+            android:id="@+id/iv_swipe_hint"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center|end"
+            android:layout_marginEnd="16dp"
+            android:src="@drawable/ic_swipe_left"
+            android:tint="@color/icon_secondary"
+            android:alpha="0.0"
+            android:visibility="gone"/>
+
+        <!-- شريط التقدم (يظهر أثناء السحب) -->
+        <ProgressBar
+            android:id="@+id/progress_swipe"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="60dp"
+            android:layout_height="4dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="8dp"
+            android:progressDrawable="@drawable/swipe_progress"
+            android:max="100"
+            android:progress="0"
+            android:visibility="gone"/>
+
+        <!-- مؤشر الحالة (اللون الجانبي) -->
+        <View
+            android:id="@+id/view_color_indicator"
+            android:layout_width="8dp"
+            android:layout_height="match_parent"
+            android:background="@color/priority_medium"
+            android:layout_gravity="start"/>
+
+        <View
+            android:id="@+id/view_completed_indicator"
+            android:layout_width="8dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:visibility="gone"/>
+
+
+
+        <!-- ⭐⭐⭐ زر الحالة المكتملة (تصميم خرافي) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_completion"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_margin="12dp"
+            android:layout_gravity="top|start"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/card_background"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless">
+
+            <!-- الحالة: مكتمل -->
+            <ImageView
+                android:id="@+id/iv_completed"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_check_circle_filled"
+                android:tint="@color/completed_color"
+                android:visibility="gone"/>
+
+            <!-- الحالة: غير مكتمل -->
+            <ImageView
+                android:id="@+id/iv_incomplete"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_radio_button_unchecked"
+                android:tint="@color/text_tertiary"
+                android:visibility="visible"/>
+
+            <!-- تأثير النقر (اختياري) -->
+            <ImageView
+                android:id="@+id/iv_completion_effect"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_circle_ripple"
+                android:visibility="invisible"
+                android:alpha="0.5"/>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- زر المزيد (للخيارات الإضافية) -->
+        <ImageView
+            android:id="@+id/iv_more"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_more_vert"
+            android:tint="@color/icon_secondary"
+            android:background="?selectableItemBackgroundBorderless"
+            android:layout_gravity="top|end"
+            android:layout_margin="8dp"
+            android:visibility="gone"/>
+
+        <!-- علامة التحديد (للضغط الطويل) -->
+        <ImageView
+            android:id="@+id/iv_check"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_check_circle"
+            android:tint="@color/primary_color"
+            android:layout_gravity="top|start"
+            android:layout_margin="12dp"
+            android:visibility="invisible"/>
+
+        <!-- محتوى البطاقة -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:paddingStart="24dp">
+
+            <!-- الصف العلوي (العنوان والتاريخ) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <!-- أيقونة المهمة -->
+                <!--                <ImageView-->
+                <!--                    android:id="@+id/iv_task_icon"-->
+                <!--                    android:layout_width="20dp"-->
+                <!--                    android:layout_height="20dp"-->
+                <!--                    android:layout_marginEnd="12dp"-->
+                <!--                    android:src="@drawable/ic_task"-->
+                <!--                    android:tint="@color/icon_tint"/>-->
+
+                <!-- عنوان المهمة -->
+                <TextView
+                    android:id="@+id/tv_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="عنوان المهمة"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/noto_sans_arabic"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:layout_marginRight="23dp"/>
+
+
+
+            </LinearLayout>
+
+            <!-- وصف المهمة -->
+            <TextView
+                android:id="@+id/tv_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="وصف المهمة التفصيلي يظهر هنا..."
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp"
+                android:fontFamily="@font/noto_sans_arabic"
+                android:maxLines="2"
+                android:ellipsize="end"/>
+
+            <!-- تاريخ المهمة -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="4dp"
+                    android:src="@drawable/ic_calendar_small"
+                    android:tint="@color/icon_secondary"/>
+
+                <TextView
+                    android:id="@+id/tv_task_date"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="اليوم"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/noto_sans_arabic"/>
+            </LinearLayout>
+
+
+
+            <!-- تقدم المهمة (للأعمال المتقدمة) -->
+            <LinearLayout
+                android:id="@+id/layout_progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="16dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="التقدم"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_tertiary"
+                        android:fontFamily="@font/noto_sans_arabic"/>
+
+                    <TextView
+                        android:id="@+id/tv_progress_percent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0%"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
+                        android:fontFamily="@font/noto_sans_arabic"/>
+                </LinearLayout>
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="4dp"
+                    android:layout_marginTop="4dp"
+                    app:trackColor="@color/progress_track"
+                    app:indicatorColor="@color/progress_indicator"/>
+            </LinearLayout>
+
+            <!-- العلامات/التصنيفات (اختياري) -->
+            <LinearLayout
+                android:id="@+id/layout_tags"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="عمل"
+                    android:textSize="10sp"
+                    android:textColor="@color/primary_color"
+                    android:background="@drawable/tag_background"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:layout_marginEnd="4dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="مهم"
+                    android:textSize="10sp"
+                    android:textColor="@color/delete_color"
+                    android:background="@drawable/tag_background_important"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- مؤشر السحب -->
+    <ImageView
+        android:id="@+id/iv_drag_handle"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="center|end"
+        android:layout_marginEnd="8dp"
+        android:alpha="0.5"
+        android:src="@drawable/ic_drag_handle"
+        android:tint="@color/icon_secondary"
+        android:visibility="gone" />
+</FrameLayout>

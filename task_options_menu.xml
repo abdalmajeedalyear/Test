@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+
+    <!-- تعديل المهمة -->
+    <item
+        android:id="@+id/menu_edit"
+        android:icon="@drawable/ic_edit"
+        android:title="تعديل المهمة"
+        app:iconTint="@color/primary_colorr"
+        android:orderInCategory="1"/>
+    <item
+        android:id="@+id/menu_toggle_complete"
+        android:icon="@drawable/ic_check_circle"
+        android:title="تغيير الحالة"
+        app:iconTint="@color/completed_color"/>
+
+    <!-- مشاركة المهمة -->
+    <item
+        android:id="@+id/menu_share"
+        android:icon="@drawable/ic_share"
+        android:title="مشاركة المهمة"
+        app:iconTint="@color/share_color"
+        android:orderInCategory="2"/>
+
+    <!-- نسخ المهمة -->
+    <item
+        android:id="@+id/menu_duplicate"
+        android:icon="@drawable/ic_content_copy"
+        android:title="نسخ المهمة"
+        app:iconTint="@color/duplicate_color"
+        android:orderInCategory="3"/>
+
+    <!-- خط فاصل بين الإجراءات -->
+    <group android:id="@+id/group_divider">
+        <item
+            android:id="@+id/divider"
+            android:title=""
+            android:enabled="false">
+            <menu>
+                <item android:title="">
+                    <view
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/divider_colorr"
+                        android:layout_marginHorizontal="16dp"
+                        android:layout_marginVertical="8dp"/>
+                </item>
+            </menu>
+        </item>
+    </group>
+
+    <!-- حذف المهمة -->
+    <item
+        android:id="@+id/menu_delete"
+        android:icon="@drawable/ic_delet"
+        android:title="حذف المهمة"
+        app:iconTint="@color/delete_colorr"
+        android:orderInCategory="4"/>
+
+    <!-- إعدادات متقدمة -->
+    <group
+        android:id="@+id/menu_advanced"
+        android:checkableBehavior="none"
+        android:visible="false">
+
+        <!-- إضافة علامة -->
+        <item
+            android:id="@+id/menu_add_tag"
+            android:icon="@drawable/ic_tag"
+            android:title="إضافة علامة"
+            app:iconTint="@color/tag_color"/>
+
+        <!-- تحديد الأولوية -->
+        <item
+            android:id="@+id/menu_set_priority"
+            android:icon="@drawable/ic_priority"
+            android:title="تحديد الأولوية"
+            app:iconTint="@color/priority_high"/>
+
+        <!-- المهمة كمكتملة -->
+        <item
+            android:id="@+id/menu_mark_complete"
+            android:icon="@drawable/ic_check_circle"
+            android:title="تمييز كمكتملة"
+            app:iconTint="@color/completed_color"/>
+
+        <!-- تأجيل المهمة -->
+        <item
+            android:id="@+id/menu_snooze"
+            android:icon="@drawable/ic_snooze"
+            android:title="تأجيل"
+            app:iconTint="@color/snooze_color"/>
+    </group>
+
+</menu>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="16dp"
+    android:background="@drawable/undo_snackbar_background">
+
+    <TextView
+        android:id="@+id/tv_message"
+        android:layout_width="273dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:fontFamily="@font/noto_sans_arabic"
+        android:text="تم حذف المهمة"
+        android:textColor="@android:color/white"
+        android:textSize="14sp"
+        android:layout_marginRight="20dp"/>
+
+    <Button
+        android:id="@+id/btn_undo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="تراجع"
+        android:textColor="@color/undo_button_color"
+        android:background="?attr/popupMenuBackground"
+        android:textAllCaps="false"
+        android:fontFamily="@font/noto_sans_arabic"/>
+
+</LinearLayout>

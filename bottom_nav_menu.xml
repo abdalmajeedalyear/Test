@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_all"
+        android:icon="@drawable/ic_task_list"
+        android:title="الكل"/>
+    <item
+        android:id="@+id/nav_active"
+        android:icon="@drawable/ic_active"
+        android:title="نشطة"/>
+    <item
+        android:id="@+id/nav_completed"
+        android:icon="@drawable/ic_check_circle"
+        android:title="مكتملة"/>
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="إعدادات"/>
+</menu>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="16dp"
+    android:background="#323232"
+    android:alpha="0.95"
+    android:elevation="8dp"
+    android:layout_margin="8dp">
+
+    <!-- نص الرسالة -->
+    <TextView
+        android:id="@+id/tv_toast_message"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:text="تم حذف المهمة"
+        android:textColor="@android:color/white"
+        android:textSize="14sp"
+        android:fontFamily="@font/noto_sans_arabic"
+        android:layout_marginEnd="16dp"/>
+
+    <!-- زر التراجع -->
+    <Button
+        android:id="@+id/btn_toast_undo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="تراجع"
+        android:textColor="#4CAF50"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:textAllCaps="false"
+        android:fontFamily="@font/noto_sans_arabic"/>
+
+</LinearLayout>

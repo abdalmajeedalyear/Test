@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/dialog_background">
+
+    <!-- عنوان الحوار -->
+
+    <!-- حقل عنوان المهمة -->
+    <TextView
+        android:id="@+id/tv_dialog_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-7dp"
+        android:fontFamily="@font/noto_sans_arabic"
+        android:text="تعديل المهمة"
+        android:textColor="@color/primary_color"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_edit_title"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="16dp"
+        android:hint="عنوان المهمة"
+        app:boxStrokeColor="@color/primary_color"
+        app:endIconDrawable="@drawable/ic_title"
+        app:endIconTint="@color/primary_color"
+        app:startIconDrawable="@drawable/ic_task"
+        app:startIconTint="@color/primary_color"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_dialog_title">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_edit_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapWords"
+            android:maxLines="1"
+            android:textSize="16sp" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- حقل وصف المهمة -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_edit_description"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="16dp"
+        android:hint="الوصف (اختياري)"
+        app:boxStrokeColor="@color/secondary_color"
+        app:endIconDrawable="@drawable/ic_description"
+        app:endIconTint="@color/secondary_color"
+        app:startIconDrawable="@drawable/ic_notes"
+        app:startIconTint="@color/secondary_color"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/til_edit_title">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_edit_description"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="top"
+            android:inputType="textMultiLine"
+            android:maxLines="5"
+            android:textSize="16sp" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- قسم التاريخ -->
+    <LinearLayout
+        android:id="@+id/layout_edit_date"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/til_edit_description">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="12dp"
+            android:src="@drawable/ic_calendar"
+            android:tint="@color/date_color" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/noto_sans_arabic"
+            android:text="تاريخ الإنجاز"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tv_selected_edit_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/date_background"
+            android:fontFamily="@font/noto_sans_arabic"
+            android:padding="8dp"
+            android:text="اليوم"
+            android:textColor="@color/primary_color"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/iv_edit_pick_date"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="8dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_date_picker" />
+
+    </LinearLayout>
+
+    <!-- عنوان قسم الأهمية -->
+    <TextView
+        android:id="@+id/tv_priority_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/date_background"
+        android:fontFamily="@font/noto_sans_arabic"
+        android:paddingHorizontal="10dp"
+        android:text="مستوى الأهمية:"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layout_edit_date" />
+
+    <!-- اختيار الأهمية -->
+    <RadioGroup
+        android:id="@+id/rg_priority"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_priority_title">
+
+        <!-- منخفض -->
+        <RadioButton
+            android:id="@+id/rb_low"
+            style="@style/Widget.Material3.CompoundButton.RadioButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/radio_item_background_selectable"
+            android:buttonTint="@color/priority_low"
+            android:drawablePadding="12dp"
+            android:drawableStart="@drawable/ic_priority_low"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="منخفض"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <!-- متوسط -->
+        <RadioButton
+            android:id="@+id/rb_medium"
+            style="@style/Widget.Material3.CompoundButton.RadioButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/radio_item_background_selectable"
+            android:buttonTint="@color/priority_medium"
+            android:drawablePadding="12dp"
+            android:drawableStart="@drawable/ic_priority_medium"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="متوسط"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <!-- عالي -->
+        <RadioButton
+            android:id="@+id/rb_high"
+            style="@style/Widget.Material3.CompoundButton.RadioButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/radio_item_background_selectable"
+            android:buttonTint="@color/priority_high"
+            android:drawablePadding="12dp"
+            android:drawableStart="@drawable/ic_priority_high"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="عالي"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <!-- عاجل -->
+        <RadioButton
+            android:id="@+id/rb_urgent"
+            style="@style/Widget.Material3.CompoundButton.RadioButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/radio_item_background_selectable"
+            android:buttonTint="@color/priority_urgent"
+            android:drawablePadding="12dp"
+            android:drawableStart="@drawable/ic_priority_urgent"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="عاجل"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+    </RadioGroup>
+
+    <!-- الأزرار -->
+    <LinearLayout
+        android:id="@+id/layout_buttons"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="24dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/rg_priority">
+
+        <!-- زر الإلغاء -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cancel"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="إلغاء"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            app:cornerRadius="26dp"
+            app:icon="@drawable/ic_close"
+            app:iconTint="@color/cancel_color"
+            app:strokeColor="@color/cancel_color"
+            app:strokeWidth="1dp" />
+
+        <!-- زر الحفظ -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="حفظ"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            app:backgroundTint="@color/add_button_color"
+            app:cornerRadius="26dp"
+            app:icon="@drawable/ic_check"
+            app:iconTint="@android:color/white" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
